@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAMEVERSE</title>
+  <style>
+    :root { --bg:#f5f7fb; --ink:#202735; --muted:#657184; --blue:#3157c8; --line:#dfe5ef; --card:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+    .top { max-width:1100px; margin:auto; padding:18px 22px 12px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { font-size:25px; font-weight:800; letter-spacing:1px; color:var(--blue); }
+    .tag { color:var(--muted); font-size:13px; }
+    nav { max-width:1100px; margin:auto; padding:0 22px; display:flex; gap:6px; overflow-x:auto; }
+    nav button { border:0; background:transparent; padding:13px 15px; color:#465267; font-weight:700; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+    nav button.active, nav button:hover { color:var(--blue); border-bottom-color:var(--blue); }
+    main { max-width:1100px; margin:28px auto; padding:0 22px 48px; }
+    .hero { background:#e9efff; border:1px solid #d8e2ff; border-radius:16px; padding:30px; }
+    h1 { margin:0 0 9px; font-size:32px; }
+    h2 { margin:26px 0 13px; font-size:21px; }
+    p { line-height:1.55; }
+    .muted { color:var(--muted); }
+    .search { width:100%; max-width:460px; margin-top:14px; padding:13px 15px; border:1px solid #cbd5e5; border-radius:9px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:17px; min-height:125px; display:flex; flex-direction:column; }
+    .card h3 { margin:0 0 7px; font-size:17px; }
+    .card p { margin:0 0 14px; color:var(--muted); font-size:13px; flex:1; }
+    a.link { color:var(--blue); text-decoration:none; font-weight:700; }
+    a.link:hover { text-decoration:underline; }
+    .pill { display:inline-block; background:#edf1ff; color:#304fb2; border-radius:20px; padding:5px 9px; font-size:11px; font-weight:700; margin-bottom:10px; width:max-content; }
+    .page { display:none; }
+    .page.active { display:block; }
+    .notice { background:#fff8e8; border:1px solid #f0dfb8; border-radius:10px; padding:13px 15px; color:#72551b; font-size:13px; margin-top:18px; }
+    footer { text-align:center; padding:24px; color:var(--muted); font-size:12px; }
+    @media (max-width:600px) { .top { align-items:flex-start; flex-direction:column; } h1 {font-size:27px;} .hero {padding:22px;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">GAMEVERSE</div>
+    <div class="tag">Your hub for games and videos</div>
+  </div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="games">Games</button>
+    <button data-page="roblox">Roblox</button>
+    <button data-page="minecraft">Minecraft</button>
+    <button data-page="youtube">YouTube</button>
+  </nav>
+</header>
+<main>
+  <section class="page active" id="home">
+    <div class="hero">
+      <span class="pill">WELCOME</span>
+      <h1>Welcome to GAMEVERSE</h1>
+      <p class="muted">A simple place to find browser games, Minecraft options, Roblox, and videos.</p>
+      <input class="search" id="search" type="search" placeholder="Search games..." aria-label="Search games">
+    </div>
+    <h2>Popular picks</h2>
+    <div class="grid">
+      <article class="card"><span class="pill">BROWSER GAME</span><h3>DuckMath</h3><p>Quick games and activities in your browser.</p><a class="link" href="https://duckmath.org/" target="_blank" rel="noopener">Open DuckMath ↗</a></article>
+      <article class="card"><span class="pill">SANDBOX</span><h3>Eaglercraft</h3><p>Browser-based Minecraft-style gameplay. Availability varies.</p><a class="link" href="https://eaglercraft.com/" target="_blank" rel="noopener">Visit Eaglercraft ↗</a></article>
+      <article class="card"><span class="pill">GAME PLATFORM</span><h3>Roblox</h3><p>Explore games through the official Roblox platform.</p><a class="link" href="https://www.roblox.com/" target="_blank" rel="noopener">Open Roblox ↗</a></article>
+      <article class="card"><span class="pill">VIDEOS</span><h3>YouTube</h3><p>Watch videos on the official YouTube site.</p><a class="link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube ↗</a></article>
+    </div>
+    <div class="notice">Some sites may not open in every browser or network. GAMEVERSE does not bypass school, device, or network restrictions.</div>
+  </section>
+
+  <section class="page" id="games">
+    <div class="hero"><h1>Game Library</h1><p class="muted">Choose a game to open its official or commonly used site.</p><input class="search" id="gameSearch" type="search" placeholder="Filter this game list..." aria-label="Filter games"></div>
+    <h2>Browser games</h2>
+    <div class="grid" id="gameGrid">
+      <article class="card" data-name="DuckMath"><span class="pill">ARCADE</span><h3>DuckMath</h3><p>Browser games and activities.</p><a class="link" href="https://duckmath.org/" target="_blank" rel="noopener">Play / visit ↗</a></article>
+      <article class="card" data-name="CrazyGames"><span class="pill">MIXED</span><h3>CrazyGames</h3><p>A large collection of web games.</p><a class="link" href="https://www.crazygames.com/" target="_blank" rel="noopener">Browse games ↗</a></article>
+      <article class="card" data-name="Poki"><span class="pill">MIXED</span><h3>Poki</h3><p>Free online games in your browser.</p><a class="link" href="https://poki.com/" target="_blank" rel="noopener">Browse games ↗</a></article>
+      <article class="card" data-name="Coolmath Games"><span class="pill">PUZZLE</span><h3>Coolmath Games</h3><p>Puzzles, strategy, and skill games.</p><a class="link" href="https://www.coolmathgames.com/" target="_blank" rel="noopener">Browse games ↗</a></article>
+      <article class="card" data-name="itch.io"><span class="pill">INDIE</span><h3>itch.io</h3><p>Discover independent games. Check each game's age rating.</p><a class="link" href="https://itch.io/games" target="_blank" rel="noopener">Browse games ↗</a></article>
+      <article class="card" data-name="Eaglercraft"><span class="pill">SANDBOX</span><h3>Eaglercraft</h3><p>Browser-based Minecraft-style experience.</p><a class="link" href="https://eaglercraft.com/" target="_blank" rel="noopener">Visit site ↗</a></article>
+    </div>
+  </section>
+
+  <section class="page" id="roblox">
+    <div class="hero"><h1>Roblox</h1><p class="muted">Use Roblox's official website to sign in and play. Some experiences require the Roblox app.</p><a class="link" href="https://www.roblox.com/" target="_blank" rel="noopener">Go to Roblox ↗</a></div>
+    <h2>Helpful official pages</h2><div class="grid">
+      <article class="card"><h3>Discover</h3><p>Find experiences on Roblox.</p><a class="link" href="https://www.roblox.com/discover" target="_blank" rel="noopener">Open Discover ↗</a></article>
+      <article class="card"><h3>Safety</h3><p>Learn about account privacy and safety settings.</p><a class="link" href="https://www.roblox.com/info/safety" target="_blank" rel="noopener">Roblox Safety ↗</a></article>
+    </div>
+  </section>
+
+  <section class="page" id="minecraft">
+    <div class="hero"><h1>Minecraft corner</h1><p class="muted">Browser-based options and the official Minecraft site.</p></div>
+    <div class="grid" style="margin-top:18px">
+      <article class="card"><h3>Eaglercraft</h3><p>Browser-based Minecraft-style gameplay; availability depends on the site and browser.</p><a class="link" href="https://eaglercraft.com/" target="_blank" rel="noopener">Visit Eaglercraft ↗</a></article>
+      <article class="card"><h3>Official Minecraft</h3><p>News, editions, and official information.</p><a class="link" href="https://www.minecraft.net/" target="_blank" rel="noopener">Visit Minecraft ↗</a></article>
+    </div>
+  </section>
+
+  <section class="page" id="youtube">
+    <div class="hero"><h1>YouTube</h1><p class="muted">Open YouTube in a new tab. Embedded playback is not available for every video.</p><a class="link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+  </section>
+</main>
+<footer>GAMEVERSE · A personal game directory</footer>
+<script>
+  const navButtons = document.querySelectorAll('nav button');
+  const pages = document.querySelectorAll('.page');
+  navButtons.forEach(button => button.addEventListener('click', () => {
+    navButtons.forEach(item => item.classList.remove('active'));
+    pages.forEach(page => page.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.page).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+  function filterCards(inputId, cardSelector) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      document.querySelectorAll(cardSelector).forEach(card => {
+        const name = (card.dataset.name || card.innerText).toLowerCase();
+        card.style.display = name.includes(query) ? '' : 'none';
+      });
+    });
+  }
+  filterCards('gameSearch', '#gameGrid .card');
+  filterCards('search', '#home .card');
+</script>
+</body>
+</html>
